@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! Horizon-informed signed cave composition on a globally aligned Q20 lattice.
-//! Negative density is cavity. Terrain remains v13: only its local depth enters
+//! Negative density is cavity. Versioned terrain depth enters
 //! the sloped-cheese adapter. The reference's sea/foundation span is mapped to
 //! RustCraft's shorter underground; horizontal scale is unchanged.
 use super::{Generator, MIN_Y, Plan, STEP, horizon::Noise, mix};
@@ -122,7 +122,73 @@ impl Fields {
     }
 }
 pub(super) type Cache = Arc<OnceLock<Fields>>;
+type Corners = [[i32; 5]; 8];
+type Plane = OnceLock<Box<[OnceLock<[i32; 5]>]>>;
+
+fn vertex(fields: &Fields, heights: &Heights, p: [i32; 3], index: usize) -> [i32; 5] {
+    let h = heights.values[index];
+    let mut value = if let Some(slopes) = &heights.slopes {
+        fields.refined(p, h, slopes[index])
+    } else {
+        fields.values(p, h)
+    };
+    if let Some(control) = &heights.exposure {
+        let column =
+            exposure::Column::new(h, heights.slopes.as_ref().unwrap()[index], control[index]);
+        let amount = column.amount(p[1]);
+        value[0] += amount * 2048;
+        value[2] += amount * 154;
+    }
+
+    value
+}
+fn active(v: &Corners) -> bool {
+    // The main field is multilinear. A noodle can be negative only if
+    // gate >= 0 and both ridges can approach zero inside this cell.
+    let abs_min = |k: usize| {
+        let lo = v.iter().map(|v| v[k]).min().unwrap();
+        let hi = v.iter().map(|v| v[k]).max().unwrap();
+        if lo > 0 {
+            lo
+        } else if hi < 0 {
+            -hi
+        } else {
+            0
+        }
+    };
+    v.iter().any(|v| v[0] < 0)
+        || (v.iter().any(|v| v[1] >= 0)
+            && i64::from(v.iter().map(|v| v[2]).min().unwrap())
+                + i64::from(abs_min(3).max(abs_min(4))) * 3 / 2
+                < 0)
+}
+fn interpolate(v: &Corners, p: [i32; 3]) -> [i32; 5] {
+    let f = p.map(|v| v.rem_euclid(STEP));
+    std::array::from_fn(|k| {
+        mix(
+            mix(
+                mix(v[0][k], v[1][k], f[0], STEP),
+                mix(v[2][k], v[3][k], f[0], STEP),
+                f[1],
+                STEP,
+            ),
+            mix(
+                mix(v[4][k], v[5][k], f[0], STEP),
+                mix(v[6][k], v[7][k], f[0], STEP),
+                f[1],
+                STEP,
+            ),
+            f[2],
+            STEP,
+        )
+    })
+}
+fn cavity(v: [i32; 5]) -> bool {
+    v[0] < 0 || (v[1] >= 0 && i64::from(v[2]) + i64::from(v[3].abs().max(v[4].abs())) * 3 / 2 < 0)
+}
+
 pub(super) struct Network {
+    planes: OnceLock<Box<[Plane; 65]>>,
     fields: Cache,
     seed: u64,
     version: u32,
@@ -139,13 +205,14 @@ struct Heights {
     exposure: Option<Vec<i32>>,
 }
 impl Heights {
-    fn new(seed: u64, min: [i32; 2], max: [i32; 2]) -> Self {
+    fn new(version: u32, seed: u64, min: [i32; 2], max: [i32; 2]) -> Self {
         let min = min.map(|v| v.div_euclid(STEP));
         let size: [usize; 2] =
             std::array::from_fn(|i| (max[i].div_euclid(STEP) + 2 - min[i]) as usize);
         let values = (0..size[0] * size[1])
             .map(|i| {
-                super::super::terrain_v5::height(
+                super::super::terrain_v5::height_for(
+                    version,
                     seed,
                     (min[0] + (i % size[0]) as i32) * STEP,
                     (min[1] + (i / size[0]) as i32) * STEP,
@@ -174,8 +241,41 @@ impl Network {
             min,
             max,
             bands: OnceLock::new(),
+            planes: OnceLock::new(),
             heights: OnceLock::new(),
         }
+    }
+    fn terrain(&self) -> &Heights {
+        self.heights.get_or_init(|| {
+            let build = match self.version {
+                14 => Heights::new,
+                15 => Heights::refined,
+                _ => Heights::exposed,
+            };
+            build(self.version, self.seed, self.min, self.max)
+        })
+    }
+    // Demand-driven v18. A root or halo query needs just its own cell.
+    // Two neighboring slabs address the same plane, even in reverse order.
+    // Y=-64..192 inclusive gives 65 planes, each local to this sampler.
+    fn corners(&self, p: [i32; 3]) -> Corners {
+        let planes = self
+            .planes
+            .get_or_init(|| Box::new(std::array::from_fn(|_| OnceLock::new())));
+        let heights = self.terrain();
+        let fields = self.fields.get_or_init(|| Fields::new(self.seed));
+        let min = self.min.map(|v| v.div_euclid(STEP));
+        let stride = self.max[0].div_euclid(STEP) + 2 - min[0];
+        let [x, y, z] = p.map(|v| v.div_euclid(STEP));
+        std::array::from_fn(|k| {
+            let x = x + (k as i32 & 1);
+            let y = y + ((k as i32 >> 1) & 1);
+            let z = z + (k as i32 >> 2);
+            let plane = planes[(y + 16) as usize]
+                .get_or_init(|| (0..heights.values.len()).map(|_| OnceLock::new()).collect());
+            let i = (x - min[0] + stride * (z - min[1])) as usize;
+            *plane[i].get_or_init(|| vertex(fields, heights, [x * STEP, y * STEP, z * STEP], i))
+        })
     }
     fn lattice(&self, y: i32) -> &Lattice {
         let band = (y + 64).div_euclid(16) as usize;
@@ -185,15 +285,7 @@ impl Network {
                 let fields = self.fields.get_or_init(|| Fields::new(self.seed));
                 Lattice::build(
                     fields,
-                    self.heights.get_or_init(|| {
-                        if self.version == 16 {
-                            Heights::exposed(self.seed, self.min, self.max)
-                        } else if self.version == 15 {
-                            Heights::refined(self.seed, self.min, self.max)
-                        } else {
-                            Heights::new(self.seed, self.min, self.max)
-                        }
-                    }),
+                    self.terrain(),
                     self.min,
                     self.max,
                     band as i32 * 16 - 64,
@@ -202,6 +294,9 @@ impl Network {
             })
     }
     pub(super) fn contains(&self, p: [i32; 3]) -> bool {
+        if self.version == 18 {
+            return cavity(interpolate(&self.corners(p), p));
+        }
         self.lattice(p[1]).contains(p)
     }
     pub(super) fn carve_if(
@@ -218,14 +313,26 @@ impl Network {
         if o[1] + 15 < MIN_Y || o[1] >= 192 {
             return;
         }
-        let lattice = self.lattice(o[1].max(MIN_Y));
+        let lattice = (self.version != 18).then(|| self.lattice(o[1].max(MIN_Y)));
         for z in (0..16).step_by(4) {
             for x in (0..16).step_by(4) {
                 for y in (0..16).step_by(4) {
                     let corner = [o[0] + x as i32, o[1] + y as i32, o[2] + z as i32];
-                    if !lattice.cell_active(corner) {
-                        continue;
-                    }
+                    let v = if let Some(lattice) = lattice {
+                        if !lattice.cell_active(corner) {
+                            continue;
+                        }
+                        lattice.corners(lattice.cell(corner))
+                    } else {
+                        if corner[1] + STEP <= MIN_Y {
+                            continue;
+                        }
+                        let v = self.corners(corner);
+                        if !active(&v) {
+                            continue;
+                        }
+                        v
+                    };
                     for zz in z..z + 4 {
                         for xx in x..x + 4 {
                             let h = height(o[0] + xx as i32, o[2] + zz as i32);
@@ -238,7 +345,7 @@ impl Network {
                                 let l = LocalPos::new([xx, yy, zz]).unwrap();
                                 if Plan::allowed(p.0, h, true)
                                     && chunk.get(l) != Block::Air
-                                    && lattice.contains(p.0)
+                                    && cavity(interpolate(&v, p.0))
                                     && permitted(p, h)
                                 {
                                     chunk.set(l, Block::Air);
@@ -279,22 +386,7 @@ impl Lattice {
                         (min[1] + y as i32) * STEP,
                         (min[2] + z as i32) * STEP,
                     ];
-                    let h = heights.values[x + z * size[0]];
-                    let mut value = if let Some(slopes) = &heights.slopes {
-                        fields.refined(p, h, slopes[x + z * size[0]])
-                    } else {
-                        fields.values(p, h)
-                    };
-                    if let Some(control) = &heights.exposure {
-                        let column = exposure::Column::new(
-                            h,
-                            heights.slopes.as_ref().unwrap()[x + z * size[0]],
-                            control[x + z * size[0]],
-                        );
-                        let amount = column.amount(p[1]);
-                        value[0] += amount * 2048;
-                        value[2] += amount * 154;
-                    }
+                    let value = vertex(fields, heights, p, x + z * size[0]);
                     values.push(value);
                 }
             }
@@ -309,24 +401,7 @@ impl Lattice {
             for y in 0..size[1] - 1 {
                 for x in 0..size[0] - 1 {
                     let v = result.corners([x, y, z]);
-                    // The main field is multilinear. A noodle can be negative only if
-                    // gate >= 0 and both ridges can approach zero inside this cell.
-                    let abs_min = |k: usize| {
-                        let lo = v.iter().map(|v| v[k]).min().unwrap();
-                        let hi = v.iter().map(|v| v[k]).max().unwrap();
-                        if lo > 0 {
-                            lo
-                        } else if hi < 0 {
-                            -hi
-                        } else {
-                            0
-                        }
-                    };
-                    result.active[x + (y + z * size[1]) * size[0]] = v.iter().any(|v| v[0] < 0)
-                        || (v.iter().any(|v| v[1] >= 0)
-                            && i64::from(v.iter().map(|v| v[2]).min().unwrap())
-                                + i64::from(abs_min(3).max(abs_min(4))) * 3 / 2
-                                < 0);
+                    result.active[x + (y + z * size[1]) * size[0]] = active(&v);
                 }
             }
         }
@@ -348,44 +423,22 @@ impl Lattice {
     }
     fn sample(&self, p: [i32; 3]) -> [i32; 5] {
         let v = self.corners(self.cell(p));
-        let f = p.map(|v| v.rem_euclid(STEP));
-        std::array::from_fn(|k| {
-            mix(
-                mix(
-                    mix(v[0][k], v[1][k], f[0], STEP),
-                    mix(v[2][k], v[3][k], f[0], STEP),
-                    f[1],
-                    STEP,
-                ),
-                mix(
-                    mix(v[4][k], v[5][k], f[0], STEP),
-                    mix(v[6][k], v[7][k], f[0], STEP),
-                    f[1],
-                    STEP,
-                ),
-                f[2],
-                STEP,
-            )
-        })
+        interpolate(&v, p)
     }
     fn contains(&self, p: [i32; 3]) -> bool {
         if !self.cell_active(p) {
             return false;
         }
-        let v = self.sample(p);
-        v[0] < 0
-            || (v[1] >= 0 && i64::from(v[2]) + i64::from(v[3].abs().max(v[4].abs())) * 3 / 2 < 0)
+        cavity(self.sample(p))
     }
 }
 
 impl Network {
     pub(super) fn surface_column(&self, x: i32, z: i32, h: i32) -> Option<exposure::Column> {
-        if self.version != 16 {
+        if self.version < 16 {
             return None;
         }
-        let heights = self
-            .heights
-            .get_or_init(|| Heights::exposed(self.seed, self.min, self.max));
+        let heights = self.terrain();
         let min = self.min.map(|v| v.div_euclid(STEP));
         let stride = (self.max[0].div_euclid(STEP) + 2 - min[0]) as usize;
         let xx = (x.div_euclid(STEP) - min[0]) as usize;
@@ -414,6 +467,45 @@ impl Network {
 mod tests {
     use super::*;
     #[test]
+    fn sparse_vertices_match_eager_oracle_in_both_initialization_orders() {
+        use crate::worldgen::GenerationConfig;
+        let g = Generator::new(GenerationConfig {
+            seed: 42,
+            version: 18,
+        })
+        .unwrap();
+        for [x, z] in [[-128, -128], [1088, -832], [-24000, 20000]] {
+            let lo = [x - 5, z - 5];
+            let hi = [x + 20, z + 20];
+            let point = Network::new(&g, lo, hi);
+            let bulk = Network::new(&g, lo, hi);
+            point.surface_column(x, z, 0).unwrap();
+            let expected = Heights::exposed(18, 42, lo, hi);
+            for y in [-64, -48, 0, 16, 80, 176] {
+                let oracle = Lattice::build(
+                    bulk.fields.get_or_init(|| Fields::new(42)),
+                    &expected,
+                    lo,
+                    hi,
+                    y,
+                    y + 16,
+                );
+                for dz in -5..=20 {
+                    for dx in -5..=20 {
+                        for dy in [0, 3, 7, 15] {
+                            let p = [x + dx, y + dy, z + dz];
+                            assert_eq!(interpolate(&bulk.corners(p), p), oracle.sample(p));
+                            assert_eq!(point.contains(p), oracle.contains(p));
+                        }
+                    }
+                }
+            }
+            assert_eq!(point.terrain().values, expected.values);
+            assert_eq!(bulk.terrain().slopes, expected.slopes);
+            assert_eq!(point.terrain().exposure, bulk.terrain().exposure);
+        }
+    }
+    #[test]
     fn adapted_noise_matches_executed_horizon_reference() {
         let mut previous = None;
         let mut fields = None;
@@ -440,9 +532,9 @@ mod tests {
     #[test]
     fn exposure_uses_global_coordinates_and_preserves_every_deep_density_value() {
         let fields = Fields::new(42);
-        let large = Heights::exposed(42, [-32, -32], [32, 32]);
-        let small = Heights::exposed(42, [-1, -1], [16, 16]);
-        let old = Heights::refined(42, [-32, -32], [32, 32]);
+        let large = Heights::exposed(16, 42, [-32, -32], [32, 32]);
+        let small = Heights::exposed(16, 42, [-1, -1], [16, 16]);
+        let old = Heights::refined(15, 42, [-32, -32], [32, 32]);
         for bottom in [-48, -16, 16, 48, 80] {
             let a = Lattice::build(&fields, &large, [-32, -32], [32, 32], bottom, bottom + 16);
             let b = Lattice::build(&fields, &small, [-1, -1], [16, 16], bottom, bottom + 16);
@@ -479,7 +571,7 @@ mod tests {
         let fields = Fields::new(42);
         let a = Lattice::build(
             &fields,
-            &Heights::new(42, [-32, -32], [32, 32]),
+            &Heights::new(14, 42, [-32, -32], [32, 32]),
             [-32, -32],
             [32, 32],
             -32,
@@ -487,7 +579,7 @@ mod tests {
         );
         let b = Lattice::build(
             &fields,
-            &Heights::new(42, [-1, -1], [16, 16]),
+            &Heights::new(14, 42, [-1, -1], [16, 16]),
             [-1, -1],
             [16, 16],
             -32,

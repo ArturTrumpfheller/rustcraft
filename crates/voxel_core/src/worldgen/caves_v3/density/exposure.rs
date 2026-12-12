@@ -35,8 +35,8 @@ impl Column {
     }
 }
 impl Heights {
-    pub(super) fn exposed(seed: u64, min: [i32; 2], max: [i32; 2]) -> Self {
-        let mut result = Self::refined(seed, min, max);
+    pub(super) fn exposed(version: u32, seed: u64, min: [i32; 2], max: [i32; 2]) -> Self {
+        let mut result = Self::refined(version, seed, min, max);
         let start = min.map(|v| v.div_euclid(STEP));
         let size: [usize; 2] =
             std::array::from_fn(|i| (max[i].div_euclid(STEP) + 2 - start[i]) as usize);

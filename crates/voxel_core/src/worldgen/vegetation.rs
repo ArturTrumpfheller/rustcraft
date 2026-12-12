@@ -100,17 +100,22 @@ struct Roots<'a> {
     ecology: Option<([i32; 2], &'a [super::biome_v2::Sample])>,
     elevation_cache: BTreeMap<[i32; 2], i32>,
     geography: hydrology::Geography,
-    caves: super::caves_v3::Versioned,
+    caves: &'a super::caves_v3::Versioned,
     water: BTreeMap<[i32; 2], hydrology::Surface>,
 }
-impl Roots<'_> {
-    fn new(g: &Generator, min: [i32; 2], max: [i32; 2]) -> Self {
+impl<'a> Roots<'a> {
+    fn new(
+        g: &Generator,
+        min: [i32; 2],
+        max: [i32; 2],
+        caves: &'a super::caves_v3::Versioned,
+    ) -> Self {
         Self {
             known: None,
             ecology: None,
             elevation_cache: BTreeMap::new(),
             geography: hydrology::Geography::for_generator(g, min, max),
-            caves: super::caves_v3::Versioned::new(g, min, max),
+            caves,
             water: BTreeMap::new(),
         }
     }
@@ -224,7 +229,13 @@ impl Roots<'_> {
 }
 #[cfg(test)]
 fn root(g: &Generator, x: i32, z: i32) -> (i32, Block) {
-    Roots::new(g, [x - 1, z - 1], [x + 1, z + 1]).ground(g, x, z)
+    Roots::new(
+        g,
+        [x - 1, z - 1],
+        [x + 1, z + 1],
+        &super::caves_v3::Versioned::new(g, [x - 1, z - 1], [x + 1, z + 1]),
+    )
+    .ground(g, x, z)
 }
 fn reserved(x: i32, z: i32) -> bool {
     x.abs() <= 5 && (z - 10).abs() <= 5
@@ -240,7 +251,7 @@ fn density(seed: u64, x: i32, z: i32, c: Climate) -> u64 {
 }
 impl Plan {
     pub(super) fn trees(g: &Generator, min: [i32; 2], max: [i32; 2]) -> Self {
-        Self::trees_with_surface(g, min, max, None, None)
+        Self::trees_with_surface(g, min, max, None, None, None)
     }
     pub(super) fn trees_on_surface(
         g: &Generator,
@@ -249,7 +260,7 @@ impl Plan {
         columns: &[hydrology::Surface],
     ) -> Self {
         debug_assert_eq!(columns.len(), 324);
-        Self::trees_with_surface(g, min, max, Some(columns), None)
+        Self::trees_with_surface(g, min, max, Some(columns), None, None)
     }
     pub(super) fn trees_v12(
         g: &Generator,
@@ -257,8 +268,9 @@ impl Plan {
         max: [i32; 2],
         columns: &[hydrology::Surface],
         ecology: &[super::biome_v2::Sample],
+        shared: Option<&super::caves_v3::Versioned>,
     ) -> Self {
-        Self::trees_with_surface(g, min, max, Some(columns), Some(ecology))
+        Self::trees_with_surface(g, min, max, Some(columns), Some(ecology), shared)
     }
     fn trees_with_surface(
         g: &Generator,
@@ -266,11 +278,24 @@ impl Plan {
         max: [i32; 2],
         known: Option<&[hydrology::Surface]>,
         ecology: Option<&[super::biome_v2::Sample]>,
+        shared: Option<&super::caves_v3::Versioned>,
     ) -> Self {
         let mut result = Self::default();
         let mut ground_cache = BTreeMap::new();
         let mut support_cache = BTreeMap::new();
         let mut roots: Option<Roots<'_>> = None;
+        let fallback = std::cell::OnceCell::new();
+        let make_roots = || {
+            let lo = min.map(|v| v - 5);
+            let hi = max.map(|v| v + 5);
+            let caves = shared.unwrap_or_else(|| {
+                fallback.get_or_init(|| super::caves_v3::Versioned::new(g, lo, hi))
+            });
+            let mut r = Roots::new(g, lo, hi, caves);
+            r.known = known.map(|v| (min, v));
+            r.ecology = ecology.map(|v| (min, v));
+            r
+        };
         for gz in (min[1] - 9).div_euclid(8)..=(max[1] + 2).div_euclid(8) {
             for gx in (min[0] - 9).div_euclid(8)..=(max[0] + 2).div_euclid(8) {
                 let h = hash(g.config.seed, gx, gz, 0x9001);
@@ -289,12 +314,7 @@ impl Plan {
                     continue;
                 }
                 let ecological = if g.config.version >= 12 {
-                    let roots = roots.get_or_insert_with(|| {
-                        let mut roots = Roots::new(g, min.map(|v| v - 5), max.map(|v| v + 5));
-                        roots.known = known.map(|columns| (min, columns));
-                        roots.ecology = ecology.map(|samples| (min, samples));
-                        roots
-                    });
+                    let roots = roots.get_or_insert_with(make_roots);
                     Some(roots.sample_v12(g, x, z))
                 } else {
                     None
@@ -349,11 +369,7 @@ impl Plan {
                     Species::Birch => 5 + (h >> 42) % 3,
                     Species::Spruce => 7 + (h >> 42) % 4,
                 } as i32;
-                let roots = roots.get_or_insert_with(|| {
-                    let mut roots = Roots::new(g, min.map(|v| v - 5), max.map(|v| v + 5));
-                    roots.known = known.map(|columns| (min, columns));
-                    roots
-                });
+                let roots = roots.get_or_insert_with(make_roots);
                 let (ground, top) = *ground_cache
                     .entry([x, z])
                     .or_insert_with(|| roots.ground(g, x, z));

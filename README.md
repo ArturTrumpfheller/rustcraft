@@ -1,3 +1,21 @@
+# Slice 43 alternative · Generator 18
+
+New regional worlds use warped mountain divides and a separate field for broad
+valley floors. Generation shares cave samples across vertical chunks and tree
+support checks. Existing worlds keep generators 1–16 and their edits. ID 17
+belongs to the separate [PR #59](https://github.com/ArturTrumpfheller/rustcraft/pull/59)
+experiment and is rejected here.
+
+Run `cargo run --release --locked` and create a fresh world. For a repeatable
+view, run `cargo run --release --locked --example terrain_gallery -- 861019 -3136 -4032 0 --generator=18 --radius=8 --wide-survey-fog --eye=-3136,78,-4032 --direction=0,-0.83,1`.
+The gallery uses a development survey radius. Playable radii stay at 1–4.
+
+[Three-way evidence and recommendation](docs/performance/slice43-alternative/README.md)
+· [Bevy gallery](docs/performance/slice43-alternative/comparison.md)
+· [Design](docs/performance/slice43-alternative/design.md)
+
+Earlier sections below record the defaults at the time of each slice.
+
 # Slice 42: Cave Generation Final Refinement (generator16)
 
 New worlds select generator16. Historical generators1–15 and saved identities

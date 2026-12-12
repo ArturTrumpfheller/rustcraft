@@ -1,3 +1,10 @@
+# Slice 43 alternative · Generator identity
+
+New regional worlds record 18. Manifests for 1–16 retain their existing handling.
+17 is reserved for PR #59 and unsupported on this branch. Older builds cannot
+open 18 worlds. No migration, layout or registry changes. Stored edits including
+Air remain authoritative. Defaults in earlier sections are historical.
+
 # Slice 30: integration verification, unchanged byte contracts
 
 No format, generator identity, registry ID, checksum, journal envelope, record

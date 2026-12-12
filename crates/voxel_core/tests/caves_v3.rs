@@ -31,7 +31,7 @@ fn exact_merged_slice38_history_including_all_v13_geometry_and_water() {
 fn all_paths_halos_foundation_supported_ecology_quiet_water_and_signed_bounds() {
     for (seed, version) in SEEDS
         .into_iter()
-        .flat_map(|seed| [14, 15, 16].map(move |v| (seed, v)))
+        .flat_map(|seed| [14, 15, 16, 18].map(move |v| (seed, v)))
     {
         for c in [
             [-1, -1],
@@ -97,8 +97,8 @@ fn v14_safe_spawn_and_default_fail_closed() {
         regions::RegionIdentity,
         streaming,
     };
-    assert_eq!(voxel_core::worldgen::CURRENT_LOCAL_GENERATOR, 16);
-    for v in [0, 17, u32::MAX] {
+    assert_eq!(voxel_core::worldgen::CURRENT_LOCAL_GENERATOR, 18);
+    for v in [0, 17, 19, u32::MAX] {
         assert!(
             Generator::new(GenerationConfig {
                 seed: 0,
@@ -109,7 +109,7 @@ fn v14_safe_spawn_and_default_fail_closed() {
     }
     for (seed, version) in SEEDS
         .into_iter()
-        .flat_map(|seed| [14, 15, 16].map(move |v| (seed, v)))
+        .flat_map(|seed| [14, 15, 16, 18].map(move |v| (seed, v)))
     {
         let mut w = World::regional(RegionIdentity {
             seed,
@@ -483,4 +483,10 @@ fn v16_keeps_deep_voxels_and_only_reduces_cavities_in_the_surface_band() {
             }
         }
     }
+}
+
+#[test]
+fn v18_cave_gameplay_and_edit_identity() {
+    assert_cave_gameplay(18);
+    assert_saved_cave_edits(18);
 }

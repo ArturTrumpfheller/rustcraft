@@ -1,0 +1,204 @@
+BIOME_SCENE generator=16 seed=42 center=(-2560, -3712) biome=Plains
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=16 world_eye=Vec3(-2560.0, 26.0, -3712.0) direction=Vec3(0.0, -0.23, -1.0) torch_fixture=false
+TERRAIN_SCENE generator=16 seed=42 x=-2560 z=-3712 surface_y=19 yaw=0 radius=4 overview=false feet=[-2559.5, 20.0, -3711.5]
+BIOME_SCENE generator=16 seed=42 center=(-2112, -3648) biome=Plains
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=16 world_eye=Vec3(-2112.0, 32.0, -3648.0) direction=Vec3(1.0, -0.45, 1.0) torch_fixture=false
+TERRAIN_SCENE generator=16 seed=42 x=-2112 z=-3648 surface_y=19 yaw=0 radius=4 overview=false feet=[-2111.5, 20.0, -3647.5]
+BIOME_SCENE generator=16 seed=42 center=(1344, -3712) biome=Snowy Slopes
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=16 world_eye=Vec3(1344.0, 95.0, -3712.0) direction=Vec3(-1.0, -0.51, 0.2) torch_fixture=false
+TERRAIN_SCENE generator=16 seed=42 x=1344 z=-3712 surface_y=74 yaw=0 radius=8 overview=false feet=[1344.5, 75.0, -3711.5]
+BIOME_SCENE generator=16 seed=42 center=(1088, -832) biome=Stony Peaks
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=16 world_eye=Vec3(1088.0, 106.0, -832.0) direction=Vec3(0.0, -0.8, -1.0) torch_fixture=false
+TERRAIN_SCENE generator=16 seed=42 x=1088 z=-832 surface_y=84 yaw=0 radius=8 overview=false feet=[1088.5, 85.0, -831.5]
+BIOME_SCENE generator=16 seed=42 center=(-832, -1408) biome=Plains
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=16 world_eye=Vec3(-832.0, 65.0, -1408.0) direction=Vec3(1.0, -0.42, 0.6) torch_fixture=false
+TERRAIN_SCENE generator=16 seed=42 x=-832 z=-1408 surface_y=31 yaw=0 radius=8 overview=false feet=[-831.5, 32.0, -1407.5]
+BIOME_SCENE generator=16 seed=42 center=(-2240, -2688) biome=Forest
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=16 world_eye=Vec3(-2240.0, 47.0, -2688.0) direction=Vec3(0.0, -0.58, -1.0) torch_fixture=false
+TERRAIN_SCENE generator=16 seed=42 x=-2240 z=-2688 surface_y=23 yaw=0 radius=4 overview=false feet=[-2239.5, 24.0, -2687.5]
+BIOME_SCENE generator=16 seed=42 center=(3392, -3008) biome=Plains
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=16 world_eye=Vec3(3392.0, 23.0, -3008.0) direction=Vec3(1.0, -0.57, 0.2) torch_fixture=false
+TERRAIN_SCENE generator=16 seed=42 x=3392 z=-3008 surface_y=3 yaw=0 radius=4 overview=false feet=[3392.5, 4.0, -3007.5]
+BIOME_SCENE generator=16 seed=42 center=(2560, -2944) biome=River
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=16 world_eye=Vec3(2560.0, 39.0, -2944.0) direction=Vec3(0.0, -1.7, -1.0) torch_fixture=false
+TERRAIN_SCENE generator=16 seed=42 x=2560 z=-2944 surface_y=-2 yaw=0 radius=4 overview=false feet=[2560.5, -1.0, -2943.5]
+BIOME_SCENE generator=16 seed=42 center=(704, -2112) biome=Desert
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=16 world_eye=Vec3(704.0, 54.0, -2112.0) direction=Vec3(1.0, -0.57, 1.0) torch_fixture=false
+TERRAIN_SCENE generator=16 seed=42 x=704 z=-2112 surface_y=18 yaw=0 radius=8 overview=false feet=[704.5, 19.0, -2111.5]
+BIOME_SCENE generator=16 seed=42 center=(3328, -3264) biome=Ocean
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=16 world_eye=Vec3(3328.0, 42.0, -3264.0) direction=Vec3(0.0, -0.8, -1.0) torch_fixture=false
+TERRAIN_SCENE generator=16 seed=42 x=3328 z=-3264 surface_y=-2 yaw=0 radius=4 overview=false feet=[3328.5, -1.0, -3263.5]
+BIOME_SCENE generator=16 seed=42 center=(3008, 2112) biome=Lake
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=16 world_eye=Vec3(3008.0, 30.0, 2112.0) direction=Vec3(0.0, -1.7, -1.0) torch_fixture=false
+TERRAIN_SCENE generator=16 seed=42 x=3008 z=2112 surface_y=-5 yaw=0 radius=4 overview=false feet=[3008.5, -4.0, 2112.5]
+BIOME_SCENE generator=16 seed=861019 center=(-3136, -4032) biome=Forest
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=861019 generator=16 world_eye=Vec3(-3136.0, 78.0, -4032.0) direction=Vec3(0.0, -0.83, 1.0) torch_fixture=false
+TERRAIN_SCENE generator=16 seed=861019 x=-3136 z=-4032 surface_y=16 yaw=0 radius=8 overview=false feet=[-3135.5, 17.0, -4031.5]
+BIOME_SCENE generator=16 seed=4137059 center=(1952, -3824) biome=Forest
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=4137059 generator=16 world_eye=Vec3(1952.0, 99.0, -3824.0) direction=Vec3(0.0, -0.35, -1.0) torch_fixture=false
+TERRAIN_SCENE generator=16 seed=4137059 x=1952 z=-3824 surface_y=27 yaw=0 radius=8 overview=false feet=[1952.5, 28.0, -3823.5]
+BIOME_SCENE generator=16 seed=4099 center=(-3584, 13770) biome=Meadow
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=4099 generator=16 world_eye=Vec3(-3584.0, 110.0, 13770.0) direction=Vec3(0.0, -1.7, -1.0) torch_fixture=false
+TERRAIN_SCENE generator=16 seed=4099 x=-3584 z=13770 surface_y=57 yaw=0 radius=8 overview=false feet=[-3583.5, 58.0, 13770.5]
+BIOME_SCENE generator=16 seed=4137059 center=(-2608, 3136) biome=Forest
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=4137059 generator=16 world_eye=Vec3(-2608.0, 61.0, 3136.0) direction=Vec3(0.0, -0.23, -1.0) torch_fixture=false
+TERRAIN_SCENE generator=16 seed=4137059 x=-2608 z=3136 surface_y=23 yaw=0 radius=8 overview=false feet=[-2607.5, 14.0, 3136.5]
+BIOME_SCENE generator=16 seed=861019 center=(-3920, -3888) biome=Plains
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=861019 generator=16 world_eye=Vec3(-3920.0, 31.0, -3888.0) direction=Vec3(0.0, -0.48, -1.0) torch_fixture=false
+TERRAIN_SCENE generator=16 seed=861019 x=-3920 z=-3888 surface_y=8 yaw=0 radius=8 overview=false feet=[-3919.5, 9.0, -3887.5]
+BIOME_SCENE generator=16 seed=42 center=(-2048, -1984) biome=Plains
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=16 world_eye=Vec3(-2048.0, 33.0, -1984.0) direction=Vec3(0.0, -0.24, -1.0) torch_fixture=false
+TERRAIN_SCENE generator=16 seed=42 x=-2048 z=-1984 surface_y=16 yaw=0 radius=8 overview=false feet=[-2047.5, 17.0, -1983.5]
+BIOME_SCENE generator=17 seed=42 center=(-2560, -3712) biome=Plains
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=17 world_eye=Vec3(-2560.0, 26.0, -3712.0) direction=Vec3(0.0, -0.23, -1.0) torch_fixture=false
+TERRAIN_SCENE generator=17 seed=42 x=-2560 z=-3712 surface_y=19 yaw=0 radius=4 overview=false feet=[-2559.5, 20.0, -3711.5]
+BIOME_SCENE generator=17 seed=42 center=(-2112, -3648) biome=Plains
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=17 world_eye=Vec3(-2112.0, 32.0, -3648.0) direction=Vec3(1.0, -0.45, 1.0) torch_fixture=false
+TERRAIN_SCENE generator=17 seed=42 x=-2112 z=-3648 surface_y=15 yaw=0 radius=4 overview=false feet=[-2111.5, 16.0, -3647.5]
+BIOME_SCENE generator=17 seed=42 center=(1344, -3712) biome=Taiga
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=17 world_eye=Vec3(1344.0, 95.0, -3712.0) direction=Vec3(-1.0, -0.51, 0.2) torch_fixture=false
+TERRAIN_SCENE generator=17 seed=42 x=1344 z=-3712 surface_y=14 yaw=0 radius=8 overview=false feet=[1344.5, 15.0, -3711.5]
+BIOME_SCENE generator=17 seed=42 center=(1088, -832) biome=Desert
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=17 world_eye=Vec3(1088.0, 106.0, -832.0) direction=Vec3(0.0, -0.8, -1.0) torch_fixture=false
+TERRAIN_SCENE generator=17 seed=42 x=1088 z=-832 surface_y=9 yaw=0 radius=8 overview=false feet=[1088.5, 10.0, -831.5]
+BIOME_SCENE generator=17 seed=42 center=(-832, -1408) biome=Meadow
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=17 world_eye=Vec3(-832.0, 65.0, -1408.0) direction=Vec3(1.0, -0.42, 0.6) torch_fixture=false
+TERRAIN_SCENE generator=17 seed=42 x=-832 z=-1408 surface_y=49 yaw=0 radius=8 overview=false feet=[-831.5, 50.0, -1407.5]
+BIOME_SCENE generator=17 seed=42 center=(-2240, -2688) biome=Forest
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=17 world_eye=Vec3(-2240.0, 47.0, -2688.0) direction=Vec3(0.0, -0.58, -1.0) torch_fixture=false
+TERRAIN_SCENE generator=17 seed=42 x=-2240 z=-2688 surface_y=31 yaw=0 radius=4 overview=false feet=[-2239.5, 32.0, -2687.5]
+BIOME_SCENE generator=17 seed=42 center=(3392, -3008) biome=Plains
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=17 world_eye=Vec3(3392.0, 23.0, -3008.0) direction=Vec3(1.0, -0.57, 0.2) torch_fixture=false
+TERRAIN_SCENE generator=17 seed=42 x=3392 z=-3008 surface_y=5 yaw=0 radius=4 overview=false feet=[3392.5, 6.0, -3007.5]
+BIOME_SCENE generator=17 seed=42 center=(2560, -2944) biome=Snowy Plains
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=17 world_eye=Vec3(2560.0, 39.0, -2944.0) direction=Vec3(0.0, -1.7, -1.0) torch_fixture=false
+TERRAIN_SCENE generator=17 seed=42 x=2560 z=-2944 surface_y=17 yaw=0 radius=4 overview=false feet=[2560.5, 18.0, -2943.5]
+BIOME_SCENE generator=17 seed=42 center=(704, -2112) biome=Desert
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=17 world_eye=Vec3(704.0, 54.0, -2112.0) direction=Vec3(1.0, -0.57, 1.0) torch_fixture=false
+TERRAIN_SCENE generator=17 seed=42 x=704 z=-2112 surface_y=34 yaw=0 radius=8 overview=false feet=[704.5, 35.0, -2111.5]
+BIOME_SCENE generator=17 seed=42 center=(3328, -3264) biome=Plains
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=17 world_eye=Vec3(3328.0, 42.0, -3264.0) direction=Vec3(0.0, -0.8, -1.0) torch_fixture=false
+TERRAIN_SCENE generator=17 seed=42 x=3328 z=-3264 surface_y=25 yaw=0 radius=4 overview=false feet=[3328.5, 26.0, -3263.5]
+BIOME_SCENE generator=17 seed=42 center=(3008, 2112) biome=Forest
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=17 world_eye=Vec3(3008.0, 30.0, 2112.0) direction=Vec3(0.0, -1.7, -1.0) torch_fixture=false
+TERRAIN_SCENE generator=17 seed=42 x=3008 z=2112 surface_y=12 yaw=0 radius=4 overview=false feet=[3008.5, 13.0, 2112.5]
+BIOME_SCENE generator=17 seed=861019 center=(-3136, -4032) biome=Forest
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=861019 generator=17 world_eye=Vec3(-3136.0, 78.0, -4032.0) direction=Vec3(0.0, -0.83, 1.0) torch_fixture=false
+TERRAIN_SCENE generator=17 seed=861019 x=-3136 z=-4032 surface_y=33 yaw=0 radius=8 overview=false feet=[-3135.5, 34.0, -4031.5]
+BIOME_SCENE generator=17 seed=4137059 center=(1952, -3824) biome=Ocean
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=4137059 generator=17 world_eye=Vec3(1952.0, 99.0, -3824.0) direction=Vec3(0.0, -0.35, -1.0) torch_fixture=false
+TERRAIN_SCENE generator=17 seed=4137059 x=1952 z=-3824 surface_y=-3 yaw=0 radius=8 overview=false feet=[1952.5, -2.0, -3823.5]
+BIOME_SCENE generator=17 seed=4099 center=(-3584, 13770) biome=Birch Forest
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=4099 generator=17 world_eye=Vec3(-3584.0, 110.0, 13770.0) direction=Vec3(0.0, -1.7, -1.0) torch_fixture=false
+TERRAIN_SCENE generator=17 seed=4099 x=-3584 z=13770 surface_y=11 yaw=0 radius=8 overview=false feet=[-3583.5, 12.0, 13770.5]
+BIOME_SCENE generator=17 seed=4137059 center=(-2608, 3136) biome=Forest
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=4137059 generator=17 world_eye=Vec3(-2608.0, 61.0, 3136.0) direction=Vec3(0.0, -0.23, -1.0) torch_fixture=false
+TERRAIN_SCENE generator=17 seed=4137059 x=-2608 z=3136 surface_y=26 yaw=0 radius=8 overview=false feet=[-2607.5, 13.0, 3136.5]
+BIOME_SCENE generator=17 seed=861019 center=(-3920, -3888) biome=Plains
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=861019 generator=17 world_eye=Vec3(-3920.0, 31.0, -3888.0) direction=Vec3(0.0, -0.48, -1.0) torch_fixture=false
+TERRAIN_SCENE generator=17 seed=861019 x=-3920 z=-3888 surface_y=14 yaw=0 radius=8 overview=false feet=[-3919.5, 15.0, -3887.5]
+BIOME_SCENE generator=17 seed=42 center=(-2048, -1984) biome=Plains
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=17 world_eye=Vec3(-2048.0, 33.0, -1984.0) direction=Vec3(0.0, -0.24, -1.0) torch_fixture=false
+TERRAIN_SCENE generator=17 seed=42 x=-2048 z=-1984 surface_y=15 yaw=0 radius=8 overview=false feet=[-2047.5, 16.0, -1983.5]
+BIOME_SCENE generator=18 seed=42 center=(-2560, -3712) biome=Plains
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=18 world_eye=Vec3(-2560.0, 26.0, -3712.0) direction=Vec3(0.0, -0.23, -1.0) torch_fixture=false
+TERRAIN_SCENE generator=18 seed=42 x=-2560 z=-3712 surface_y=18 yaw=0 radius=4 overview=false feet=[-2559.5, 19.0, -3711.5]
+BIOME_SCENE generator=18 seed=42 center=(-2112, -3648) biome=Plains
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=18 world_eye=Vec3(-2112.0, 32.0, -3648.0) direction=Vec3(1.0, -0.45, 1.0) torch_fixture=false
+TERRAIN_SCENE generator=18 seed=42 x=-2112 z=-3648 surface_y=17 yaw=0 radius=4 overview=false feet=[-2111.5, 18.0, -3647.5]
+BIOME_SCENE generator=18 seed=42 center=(1344, -3712) biome=Snowy Slopes
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=18 world_eye=Vec3(1344.0, 95.0, -3712.0) direction=Vec3(-1.0, -0.51, 0.2) torch_fixture=false
+TERRAIN_SCENE generator=18 seed=42 x=1344 z=-3712 surface_y=65 yaw=0 radius=8 overview=false feet=[1344.5, 66.0, -3711.5]
+BIOME_SCENE generator=18 seed=42 center=(1088, -832) biome=Rocky Highlands
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=18 world_eye=Vec3(1088.0, 106.0, -832.0) direction=Vec3(0.0, -0.8, -1.0) torch_fixture=false
+TERRAIN_SCENE generator=18 seed=42 x=1088 z=-832 surface_y=45 yaw=0 radius=8 overview=false feet=[1088.5, 46.0, -831.5]
+BIOME_SCENE generator=18 seed=42 center=(-832, -1408) biome=Meadow
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=18 world_eye=Vec3(-832.0, 65.0, -1408.0) direction=Vec3(1.0, -0.42, 0.6) torch_fixture=false
+TERRAIN_SCENE generator=18 seed=42 x=-832 z=-1408 surface_y=48 yaw=0 radius=8 overview=false feet=[-831.5, 49.0, -1407.5]
+BIOME_SCENE generator=18 seed=42 center=(-2240, -2688) biome=Forest
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=18 world_eye=Vec3(-2240.0, 47.0, -2688.0) direction=Vec3(0.0, -0.58, -1.0) torch_fixture=false
+TERRAIN_SCENE generator=18 seed=42 x=-2240 z=-2688 surface_y=29 yaw=0 radius=4 overview=false feet=[-2239.5, 30.0, -2687.5]
+BIOME_SCENE generator=18 seed=42 center=(3392, -3008) biome=Beach
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=18 world_eye=Vec3(3392.0, 23.0, -3008.0) direction=Vec3(1.0, -0.57, 0.2) torch_fixture=false
+TERRAIN_SCENE generator=18 seed=42 x=3392 z=-3008 surface_y=3 yaw=0 radius=4 overview=false feet=[3392.5, 4.0, -3007.5]
+BIOME_SCENE generator=18 seed=42 center=(2560, -2944) biome=River
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=18 world_eye=Vec3(2560.0, 39.0, -2944.0) direction=Vec3(0.0, -1.7, -1.0) torch_fixture=false
+TERRAIN_SCENE generator=18 seed=42 x=2560 z=-2944 surface_y=-2 yaw=0 radius=4 overview=false feet=[2560.5, -1.0, -2943.5]
+BIOME_SCENE generator=18 seed=42 center=(704, -2112) biome=Desert
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=18 world_eye=Vec3(704.0, 54.0, -2112.0) direction=Vec3(1.0, -0.57, 1.0) torch_fixture=false
+TERRAIN_SCENE generator=18 seed=42 x=704 z=-2112 surface_y=13 yaw=0 radius=8 overview=false feet=[704.5, 14.0, -2111.5]
+BIOME_SCENE generator=18 seed=42 center=(3328, -3264) biome=Ocean
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=18 world_eye=Vec3(3328.0, 42.0, -3264.0) direction=Vec3(0.0, -0.8, -1.0) torch_fixture=false
+TERRAIN_SCENE generator=18 seed=42 x=3328 z=-3264 surface_y=-2 yaw=0 radius=4 overview=false feet=[3328.5, -1.0, -3263.5]
+BIOME_SCENE generator=18 seed=42 center=(3008, 2112) biome=Lake
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=18 world_eye=Vec3(3008.0, 30.0, 2112.0) direction=Vec3(0.0, -1.7, -1.0) torch_fixture=false
+TERRAIN_SCENE generator=18 seed=42 x=3008 z=2112 surface_y=-5 yaw=0 radius=4 overview=false feet=[3008.5, -4.0, 2112.5]
+BIOME_SCENE generator=18 seed=861019 center=(-3136, -4032) biome=Forest
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=861019 generator=18 world_eye=Vec3(-3136.0, 78.0, -4032.0) direction=Vec3(0.0, -0.83, 1.0) torch_fixture=false
+TERRAIN_SCENE generator=18 seed=861019 x=-3136 z=-4032 surface_y=32 yaw=0 radius=8 overview=false feet=[-3135.5, 33.0, -4031.5]
+BIOME_SCENE generator=18 seed=4137059 center=(1952, -3824) biome=Rocky Highlands
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=4137059 generator=18 world_eye=Vec3(1952.0, 99.0, -3824.0) direction=Vec3(0.0, -0.35, -1.0) torch_fixture=false
+TERRAIN_SCENE generator=18 seed=4137059 x=1952 z=-3824 surface_y=51 yaw=0 radius=8 overview=false feet=[1952.5, 52.0, -3823.5]
+BIOME_SCENE generator=18 seed=4099 center=(-3584, 13770) biome=Meadow
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=4099 generator=18 world_eye=Vec3(-3584.0, 110.0, 13770.0) direction=Vec3(0.0, -1.7, -1.0) torch_fixture=false
+TERRAIN_SCENE generator=18 seed=4099 x=-3584 z=13770 surface_y=60 yaw=0 radius=8 overview=false feet=[-3583.5, 61.0, 13770.5]
+BIOME_SCENE generator=18 seed=4137059 center=(-2608, 3136) biome=Forest
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=4137059 generator=18 world_eye=Vec3(-2608.0, 61.0, 3136.0) direction=Vec3(0.0, -0.23, -1.0) torch_fixture=false
+TERRAIN_SCENE generator=18 seed=4137059 x=-2608 z=3136 surface_y=23 yaw=0 radius=8 overview=false feet=[-2607.5, 14.0, 3136.5]
+BIOME_SCENE generator=18 seed=861019 center=(-3920, -3888) biome=Beach
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=861019 generator=18 world_eye=Vec3(-3920.0, 31.0, -3888.0) direction=Vec3(0.0, -0.48, -1.0) torch_fixture=false
+TERRAIN_SCENE generator=18 seed=861019 x=-3920 z=-3888 surface_y=3 yaw=0 radius=8 overview=false feet=[-3919.5, 4.0, -3887.5]
+BIOME_SCENE generator=18 seed=42 center=(-2048, -1984) biome=Plains
+DIAGNOSTIC_LIGHT development_only=false
+CAVE_CAMERA seed=42 generator=18 world_eye=Vec3(-2048.0, 33.0, -1984.0) direction=Vec3(0.0, -0.24, -1.0) torch_fixture=false
+TERRAIN_SCENE generator=18 seed=42 x=-2048 z=-1984 surface_y=13 yaw=0 radius=8 overview=false feet=[-2047.5, 14.0, -1983.5]

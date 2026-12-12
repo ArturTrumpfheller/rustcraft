@@ -1,3 +1,13 @@
+# Slice 43 alternative · Provenance
+
+The terrain fields, sparse evaluation, tests, analysis and comparison tools are
+original MIT OR Apache-2.0 work. The existing attributed Horizon subset keeps
+its license. No new upstream code, assets, Cargo dependencies or lock changes.
+The PNG captures show RustCraft assets rendered by Bevy. Python analysis and
+plotting packages are external development tools.
+
+[Reference revision and design influences](performance/slice43-alternative/design.md)
+
 # Slice42 generator16 follow-up provenance
 
 The exposure control, regressions, geometric/visibility analysis, scratch-only

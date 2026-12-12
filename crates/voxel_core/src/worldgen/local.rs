@@ -48,7 +48,7 @@ pub(super) fn terrain(g: &Generator, p: BlockPos, h: i32) -> Block {
         if water.depth() > 0 {
             return Block::Stone;
         } // tree admission separately rejects wet roots
-        if if matches!(g.config.version, 14..=16) {
+        if if matches!(g.config.version, 14..=16 | 18) {
             super::caves_v3::Versioned::new(g, [p.0[0], p.0[2]], [p.0[0], p.0[2]]).contains(p, h)
         } else {
             super::caves::point(g.config.seed, p, h)
@@ -346,7 +346,12 @@ impl Plan {
             vegetation: None,
             ecology,
             water,
-            caves: (g.config.version >= 7).then(|| super::caves_v3::Versioned::new(g, min, max)),
+            // V18 root candidates reach two cells past the rim, crowns
+            // another two. Only touched density vertices are evaluated.
+            caves: (g.config.version >= 7).then(|| {
+                let pad = if g.config.version == 18 { 4 } else { 0 };
+                super::caves_v3::Versioned::new(g, min.map(|v| v - pad), max.map(|v| v + pad))
+            }),
         };
         if g.config.version >= 9 {
             let mut vegetation = if g.config.version >= 12 {
@@ -356,6 +361,7 @@ impl Plan {
                     max,
                     &plan.water.as_ref().unwrap().columns,
                     &plan.ecology,
+                    plan.caves.as_ref().filter(|_| g.config.version == 18),
                 )
             } else if g.config.version == 11 {
                 let columns = &plan.water.as_ref().unwrap().columns;

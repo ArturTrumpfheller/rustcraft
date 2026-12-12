@@ -5,10 +5,10 @@
 use super::{Fields, Heights, Q, STEP};
 
 impl Heights {
-    pub(super) fn refined(seed: u64, min: [i32; 2], max: [i32; 2]) -> Self {
+    pub(super) fn refined(version: u32, seed: u64, min: [i32; 2], max: [i32; 2]) -> Self {
         // One extra lattice ring gives central differences even for point plans.
         // Every coordinate has identical terrain inputs independent of plan size.
-        let padded = Self::new(seed, min.map(|v| v - STEP), max.map(|v| v + STEP));
+        let padded = Self::new(version, seed, min.map(|v| v - STEP), max.map(|v| v + STEP));
         let size: [usize; 2] = std::array::from_fn(|i| {
             (max[i].div_euclid(STEP) + 2 - min[i].div_euclid(STEP)) as usize
         });
@@ -140,8 +140,8 @@ mod tests {
     fn refined_lattice_is_identical_in_point_halo_and_wide_negative_plans() {
         for seed in [0, 7, 42, 2026, u64::MAX] {
             let fields = Fields::new(seed);
-            let large_heights = Heights::refined(seed, [-32, -32], [32, 32]);
-            let halo_heights = Heights::refined(seed, [-1, -1], [16, 16]);
+            let large_heights = Heights::refined(15, seed, [-32, -32], [32, 32]);
+            let halo_heights = Heights::refined(15, seed, [-1, -1], [16, 16]);
             for bottom in [-64, -16, 0, 16, 80, 176] {
                 let a = Lattice::build(
                     &fields,
