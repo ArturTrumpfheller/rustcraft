@@ -1,3 +1,14 @@
+# Slice 43 alternative · Shared generation within a sampler
+
+The core owns v18 terrain, independent of Bevy. A bounded per-thread cache
+stores pure, absolute terrain samples. The per-column sampler owns the wider
+shared cave plan and lazy density planes. Vertical chunks and root tests can
+initialize them in either order. The worker, source cache, editing, lighting and
+publication contracts stay intact. The game selects 18 for new worlds and reads
+1–16. The following sections preserve historical defaults.
+
+[Ownership, bounds and rationale](performance/slice43-alternative/design.md)
+
 # Slice42 follow-up: generator16 surface exposure
 
 Only new worlds default to16; recorded generators1–15 retain their identities and

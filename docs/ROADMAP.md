@@ -1,3 +1,16 @@
+# Slice 43 alternative · Regional terrain
+
+- [x] New generator 18 with independent valley corridors and mountain divides
+- [x] Preserve generators 1–16 and recorded edits, reject experimental 17
+- [x] Share sparse cave samples across slabs and root checks
+- [x] Compare geography on development, unseen and distant windows
+- [x] Record 51 matched Bevy views and both-order streaming measurements
+- [x] Verify full-column, cache, point, edit, water and parallel generation behavior
+- [ ] Owner review of broad plains, mountain silhouettes and cave accessibility
+- [ ] Physical GPU, Void X11/Wayland and Windows playtesting
+
+[Three-way comparison](performance/slice43-alternative/README.md)
+
 # Slice42 follow-up — Reduce Cave Entrance Frequency
 
 - [x] Separate v16 new-world default; historical1–15 and saved identities preserved

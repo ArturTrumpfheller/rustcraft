@@ -1,0 +1,110 @@
+[
+  {
+    "version": 16,
+    "order": 0,
+    "sha256": "e8a9469868c4af87b516fd480d2949be1b41f6c746aff616ae5b6f26d1261dae",
+    "wall_s": 2.8575150689998736,
+    "user_s": 2.844985,
+    "sys_s": 0.008076,
+    "rss_kib": 17616
+  },
+  {
+    "version": 17,
+    "order": 0,
+    "sha256": "3b940b694d39c0e3ef663e686053635d833a89f75ee59cab567857dc1b011f45",
+    "wall_s": 2.613848755000163,
+    "user_s": 2.575323,
+    "sys_s": 0.013789,
+    "rss_kib": 17616
+  },
+  {
+    "version": 18,
+    "order": 0,
+    "sha256": "4d718f072f8f3f099984bc74ac74b5e9b8d994e9623c245be21977d84f8b096e",
+    "wall_s": 1.2894249799996942,
+    "user_s": 1.282013,
+    "sys_s": 0.0,
+    "rss_kib": 17664
+  },
+  {
+    "version": 18,
+    "order": 1,
+    "sha256": "4d718f072f8f3f099984bc74ac74b5e9b8d994e9623c245be21977d84f8b096e",
+    "wall_s": 1.2351713439998093,
+    "user_s": 1.233281,
+    "sys_s": 0.0,
+    "rss_kib": 17664
+  },
+  {
+    "version": 17,
+    "order": 1,
+    "sha256": "3b940b694d39c0e3ef663e686053635d833a89f75ee59cab567857dc1b011f45",
+    "wall_s": 2.5082748230001926,
+    "user_s": 2.4966939999999997,
+    "sys_s": 0.0,
+    "rss_kib": 17664
+  },
+  {
+    "version": 16,
+    "order": 1,
+    "sha256": "e8a9469868c4af87b516fd480d2949be1b41f6c746aff616ae5b6f26d1261dae",
+    "wall_s": 2.965536400000019,
+    "user_s": 2.941529,
+    "sys_s": 0.00415,
+    "rss_kib": 17664
+  },
+  {
+    "version": 17,
+    "order": 2,
+    "sha256": "3b940b694d39c0e3ef663e686053635d833a89f75ee59cab567857dc1b011f45",
+    "wall_s": 2.4570080830003462,
+    "user_s": 2.437602,
+    "sys_s": 0.0,
+    "rss_kib": 17664
+  },
+  {
+    "version": 18,
+    "order": 2,
+    "sha256": "4d718f072f8f3f099984bc74ac74b5e9b8d994e9623c245be21977d84f8b096e",
+    "wall_s": 1.2676977520000037,
+    "user_s": 1.261887,
+    "sys_s": 0.004212,
+    "rss_kib": 17664
+  },
+  {
+    "version": 16,
+    "order": 2,
+    "sha256": "e8a9469868c4af87b516fd480d2949be1b41f6c746aff616ae5b6f26d1261dae",
+    "wall_s": 2.6365584449999915,
+    "user_s": 2.603207,
+    "sys_s": 0.0,
+    "rss_kib": 17664
+  },
+  {
+    "version": 16,
+    "order": 3,
+    "sha256": "e8a9469868c4af87b516fd480d2949be1b41f6c746aff616ae5b6f26d1261dae",
+    "wall_s": 2.674322542000027,
+    "user_s": 2.673571,
+    "sys_s": 0.0,
+    "rss_kib": 17664
+  },
+  {
+    "version": 18,
+    "order": 3,
+    "sha256": "4d718f072f8f3f099984bc74ac74b5e9b8d994e9623c245be21977d84f8b096e",
+    "wall_s": 1.180672243999652,
+    "user_s": 1.180064,
+    "sys_s": 0.0,
+    "rss_kib": 17664
+  },
+  {
+    "version": 17,
+    "order": 3,
+    "sha256": "3b940b694d39c0e3ef663e686053635d833a89f75ee59cab567857dc1b011f45",
+    "wall_s": 2.4656077990002814,
+    "user_s": 2.456716,
+    "sys_s": 0.008182,
+    "rss_kib": 17664
+  }
+]

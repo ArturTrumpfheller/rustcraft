@@ -1,3 +1,15 @@
+# Slice 43 alternative · Warped divides and broad valleys
+
+Generator 18 interpolates absolute Q12 terrain parameters every four blocks.
+A continental shelf, erosion, two warped structural directions and a separate
+valley field set the relief. The upper shoulders retain a bounded density band.
+The existing water solver, fifteen ecosystems, cover-dependent caves and
+supported vegetation consume the new geography. Version 17 is reserved for
+the separate #59 experiment. Earlier defaults below are historical.
+
+[Fields, scale choices, compatibility and tests](performance/slice43-alternative/design.md)
+· [Measured changes](performance/slice43-alternative/README.md)
+
 # Slice42 follow-up: generator16 surface exposure
 
 Only new worlds default to16; recorded generators1–15 retain their identities and
