@@ -32,7 +32,7 @@ impl RegionIdentity {
     }
     pub fn validate_generator(self) -> Result<(), crate::worldgen::UnsupportedGenerator> {
         match self.generator {
-            3..=16 => Ok(()),
+            3..=16 | 18 => Ok(()),
             v => Err(crate::worldgen::UnsupportedGenerator(v)),
         }
     }
